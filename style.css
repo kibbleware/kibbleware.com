@@ -1,0 +1,64 @@
+:root{--cream:#FFF9F3;--ink:#4A3F4F;--soft:#6B5F70;--peach:#FFD6C9;--mint:#CDEBDD;--lilac:#D9D2F2;--butter:#FFF1B8;--blue:#CFE4F7;--pink:#F4A3B5;--slab:'Coustard',Georgia,serif;--hand:'Gaegu','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.125rem/1.6 'Nunito',system-ui,sans-serif}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px;text-decoration-color:var(--pink)}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.1;text-wrap:balance}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 2rem;padding-top:1.5rem;padding-bottom:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;font:400 1.75rem/1 var(--slab);text-decoration:none}
+.brand img{width:3rem;height:3rem}
+.top nav{display:flex;gap:.5rem}
+.top nav a{padding:.6rem 1rem;border-radius:1.25rem;font-weight:700;text-decoration:none}
+.top nav a:hover{background:var(--butter)}
+.top nav a[aria-current]{background:var(--peach)}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:2rem 3rem;padding-top:2rem;padding-bottom:5rem}
+.hero h1{font-size:clamp(3rem,7vw,5.5rem);line-height:1}
+.hero p{margin-top:1.5rem;font-size:1.25rem;max-width:28rem}
+.bowl{width:100%;height:auto;display:block;overflow:visible}
+.bowl a{outline:none}
+.bowl a .bit{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.bowl a:hover .bit,.bowl a:focus-visible .bit{transform:translateY(-10px) scale(1.08)}
+.bowl a:focus-visible .shell{stroke-width:7}
+.drop{animation:drop .6s cubic-bezier(.3,1.4,.6,1) backwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}}
+
+.batch{padding-bottom:5rem}
+.batch>h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:2.5rem}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4rem;list-style:none;margin:0;padding:0}
+.app{display:grid;grid-template-columns:7.5rem 1fr;gap:1.5rem;align-items:start;scroll-margin-top:2rem}
+.mat{display:grid;place-items:center;aspect-ratio:1;border-radius:1.5rem;background:var(--mat)}
+.mat img{width:62%;height:62%;object-fit:contain}
+.app h3{font-size:1.6rem}
+.feeling{font:700 1.5rem/1.15 var(--hand);margin:.35rem 0 .5rem}
+.app:target .mat{box-shadow:0 0 0 3px var(--ink)}
+.featured .app{grid-template-columns:minmax(0,22rem) 1fr;gap:3rem;align-items:center}
+.featured .apps{grid-template-columns:1fr}
+.featured .mat{aspect-ratio:4/3}
+.featured .mat img{width:78%;height:82%}
+.featured h3{font-size:2.4rem}
+.featured .feeling{font-size:1.9rem}
+.featured p{max-width:34rem}
+.button{display:inline-block;margin-top:1.4rem;padding:.8rem 1.5rem;border-radius:1.25rem;background:var(--ink);color:var(--cream);font-weight:700;text-decoration:none}
+.button:hover{background:#352c39}
+
+.about{display:grid;grid-template-columns:1fr 19rem;gap:3rem 5rem;align-items:start;padding-top:2.5rem;padding-bottom:5rem}
+.about h1{font-size:clamp(2.6rem,6vw,4.25rem);margin-bottom:2rem}
+.about h2{font-size:1.75rem;margin:2.75rem 0 .75rem}
+.about p{max-width:38rem}
+.about p+p{margin-top:1rem}
+.kiki{background:var(--butter);border-radius:1.5rem;padding:2rem;text-align:center}
+.kiki img{width:11rem;height:11rem}
+.kiki p{font:700 1.6rem/1.2 var(--hand);margin-top:1rem}
+
+footer{background:var(--mint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-top:2rem;padding-bottom:2rem}
+
+@media (max-width:56rem){.hero{grid-template-columns:1fr;padding-top:1rem;padding-bottom:4rem}.bowl{max-width:32rem;margin:0 auto}.apps{grid-template-columns:1fr;gap:2.5rem}.about{grid-template-columns:1fr}.about .kiki{max-width:24rem}}
+@media (max-width:40rem){.app{grid-template-columns:5rem 1fr;gap:1.1rem}.mat{border-radius:1.25rem}.featured .app{grid-template-columns:1fr;gap:1.5rem}.brand{font-size:1.5rem}.top nav{margin-left:-1rem}.batch{padding-bottom:4rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drop{animation:none}.bowl a .bit{transition:none}}
