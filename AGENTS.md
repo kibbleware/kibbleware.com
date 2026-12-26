@@ -1,0 +1,75 @@
+# Kibbleware
+
+The portfolio site for Kibbleware's small apps, at https://kibbleware.com. Visitors browse the apps and read
+about the person who makes them.
+
+## Rules Level: solo
+
+**Launched:** 2026-12-26
+**Stage:** launched
+**Developers:** 1
+
+Rules: `~/.claude/RULES.solo.md`. `RULES.md#section` means that section of this file.
+
+## Active Skillset: typescript
+
+Rules: `~/.claude/rules/typescript.md`. Its NestJS, Next.js and database parts don't apply.
+
+## Platform
+
+- Repo: github
+- Cloud: none
+- IaC: none
+- SRE: none
+
+Rules: `~/.claude/platform/repo/github.md`. Read it before CI or PR work.
+
+## Tech Stack
+
+| Concern   | Choice                                                           |
+| --------- | ---------------------------------------------------------------- |
+| Framework | Astro 7, static output, no browser JavaScript                    |
+| Language  | TypeScript 6, strictest (`@astrojs/check` doesn't support 7 yet) |
+| Styling   | One plain CSS file                                               |
+| Fonts     | Google Fonts                                                     |
+| Runs on   | GitHub Pages, production only                                    |
+
+## Commands
+
+| Task            | Command                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| Install         | `npm ci`                                                                |
+| Run             | `npm run dev`                                                           |
+| Build           | `npm run build`                                                         |
+| Test            | `npm test` (after a build: pages exist, local links and images resolve) |
+| Lint and format | `npm run check`; `npm run format` fixes formatting                      |
+
+**CI runs on pull requests:** yes, `.github/workflows/ci.yml`
+**Publishing:** merging to `main` publishes to https://kibbleware.com, through `.github/workflows/deploy.yml`
+**Version:** in `package.json`
+
+## Structure
+
+- `src/pages/`: one file per page
+- `src/layouts/`: the shared head, header and footer
+- `src/styles/`: the stylesheet
+- `public/`: files served as they are, such as icons, images, logos and `CNAME`
+- `tests/`: checks on the built site
+- `images/`: original artwork that isn't published
+
+## Conventions
+
+- Page addresses have no `.html`, such as `/about` and `/my-story`. Start local links with `/`.
+- The repo is public, so commit nothing private.
+
+## Project Records
+
+- [`docs/onboarding-gaps.md`](docs/onboarding-gaps.md): where the project still differs from the rules
+
+**Compliance framework:** none
+
+## Project-Specific Overrides
+
+| Rule            | Override                         | Why                              |
+| --------------- | -------------------------------- | -------------------------------- |
+| Web app updates | No refresh or "What's new" popup | A static site with no saved data |

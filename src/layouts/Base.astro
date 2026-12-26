@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+
+const links = [
+  { page: "projects", href: "/", label: "Projects" },
+  { page: "about", href: "/about", label: "About" },
+  { page: "my-story", href: "/my-story", label: "My Story" },
+] as const;
+
+interface Props {
+  readonly page: (typeof links)[number]["page"];
+  readonly title: string;
+  readonly description: string;
+}
+
+const { page, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFF9F3" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Coustard&family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap"
+    />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="/"
+        ><img src="/logo.svg" alt="" width="48" height="48" />kibbleware</a
+      >
+      <nav aria-label="Main">
+        {links.map((link) => <a
+          href={link.href}
+          aria-current={link.page === page ? "page" : undefined}
+          >{link.label}</a
+        >)}
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">
+        <p>© 2026 Kristina Alberto. All rights reserved.</p>
+        <p>
+          <a href="https://github.com/kibbleware">Kibbleware on GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
