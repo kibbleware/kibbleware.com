@@ -56,6 +56,8 @@ h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.1;text-wrap:balan
 .kiki img{width:11rem;height:11rem}
 .kiki p{font:700 1.6rem/1.2 var(--hand);margin-top:1rem}
 
+.mystory{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4rem;list-style:none;margin:0;padding:0}
+
 footer{background:var(--mint)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-top:2rem;padding-bottom:2rem}
 
