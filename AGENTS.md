@@ -44,7 +44,8 @@ Rules: `~/.claude/platform/repo/github.md`. Read it before CI or PR work.
 | Test            | `npm test` (after a build: pages exist, local links and images resolve) |
 | Lint and format | `npm run check`; `npm run format` fixes formatting                      |
 
-**CI runs on pull requests:** yes, `.github/workflows/ci.yml`
+**CI runs on pull requests:** yes, `.github/workflows/ci.yml`. The `Protect main` ruleset needs a PR and its `check` job to
+pass, and allows only squash merges. If that job is renamed, update the ruleset.
 **Publishing:** merging to `main` publishes to https://kibbleware.com, through `.github/workflows/deploy.yml`
 **Version:** in `package.json`
 
