@@ -19,7 +19,10 @@ test("builds every page", () => {
   assert.deepEqual(pages.toSorted(), [
     "about.html",
     "index.html",
+    "kakitome.html",
+    "kotsu.html",
     "my-story.html",
+    "papercut-tales.html",
   ]);
 });
 
@@ -56,3 +59,14 @@ test("spaces links and bold phrases correctly", () => {
     assert.equal(stray.exec(body)?.[0], undefined, page);
   }
 });
+
+for (const app of ["papercut-tales", "kakitome", "kotsu"]) {
+  test(`${app}: has a Read more button and a page with 3 to 5 screenshots`, () => {
+    assert.match(read("index.html"), new RegExp(`<a[^>]*href="/${app}"`));
+    const shots = [
+      ...read(`${app}.html`).matchAll(/<img[^>]*src="\/images\/[^>]*>/g),
+    ].map((match) => match[0]);
+    assert.ok(shots.length >= 3 && shots.length <= 5, `${shots.length}`);
+    for (const shot of shots) assert.match(shot, /\salt="[^"]+"/);
+  });
+}

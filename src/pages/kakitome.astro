@@ -1,0 +1,94 @@
+---
+import AppDetails from "../layouts/AppDetails.astro";
+
+const stack = [
+  ["Framework", "None"],
+  ["Language", "TypeScript"],
+  ["Styling", "Plain CSS"],
+  ["Build tool", "Vite"],
+  ["Storage", "localStorage, on the device"],
+  ["Offline", "Service worker"],
+  ["Testing", "Vitest and Playwright"],
+  ["Hosting", "GitHub Pages"],
+] as const;
+
+const screenshots = [
+  {
+    src: "/images/kakitome/today.webp",
+    alt: "The Today page: five tasks in handwriting, three people's names beside them, and one task ticked off",
+    caption: "Today's list, with the name of the person who owns it.",
+  },
+  {
+    src: "/images/kakitome/task.webp",
+    alt: "Editing the task Water the plants: who it's for, when it's due and how often it comes back",
+    caption: "Tap a task to say who, when, and whether it comes back.",
+  },
+  {
+    src: "/images/kakitome/groceries.webp",
+    alt: "The Groceries page: the usuals along the top, and items sorted under headings such as Fruit and veg, Fridge and Bakery",
+    caption: "Groceries sort themselves by aisle.",
+  },
+  {
+    src: "/images/kakitome/later.webp",
+    alt: "The Later page: four tasks, two with dates, each with a Do today button",
+    caption: "Tasks move to later if they're not due yet.",
+  },
+];
+---
+
+<AppDetails
+  name="Kakitome"
+  feeling="For when there's too much to remember"
+  description="Kakitome is a family to-do list for an old tablet on the wall. See what it can do, how it's made and where the idea came from."
+  icon="/icons/kakitome.svg"
+  colour="butter"
+  url="https://kakitome.kibbleware.com/"
+  action="Open Kakitome"
+  stack={stack}
+  size={{ width: 1400, height: 1050 }}
+  screenshots={screenshots}
+>
+  <p>
+    Kakitome is a to-do list for families. It's made for old devices, e.g. an
+    old iPad that you can mount on the wall. Anyone walking past can see what
+    needs doing today, tick something off, or jot down the thing they just
+    remembered.
+  </p>
+  <p>
+    It looks like a sheet of paper with handwriting. There are only a few pages:
+    Today, Groceries, Later, and one for each person.
+  </p>
+  <p>
+    There are no accounts to set up - the list is saved on that one device, and
+    doesn't need to be connected to work.
+  </p>
+  <ul slot="features">
+    <li>Give a task to someone, or leave it for anyone.</li>
+    <li>
+      Pick a date, and the task waits in Later until it's time. Chores can come
+      back every day or every week.
+    </li>
+    <li>
+      Add groceries and they sort themselves by aisle. The usuals, like milk and
+      bread, are one tap away.
+    </li>
+    <li>
+      Look back at what got done, and put back anything ticked by mistake.
+    </li>
+    <li>It keeps working when the internet doesn't.</li>
+    <li>Save a copy of the list, in case something happens to the tablet.</li>
+  </ul>
+  <Fragment slot="idea">
+    <p>
+      My sister had an old iPad and I asked her if she wanted to use it for
+      something. She needed a to-do list to keep track of everything. I made
+      Kakitome while I was at their house, using Claude Code on the cloud for
+      the first time. After 1-2 hours, the app was finished.
+    </p>
+    <p>
+      The name comes from the Japanese for writing something down so it isn't
+      forgotten. That's really all it does, and I wanted it to feel as simple as
+      pen and paper.
+    </p>
+  </Fragment>
+</AppDetails>

@@ -238,8 +238,8 @@ import Base from "../layouts/Base.astro";
             </g>
           </g>
         </a>
-        <a href="#kindled" aria-label="Kindled">
-          <title>Kindled</title>
+        <a href="#koneko" aria-label="Koneko">
+          <title>Koneko</title>
           <g class="drop" style="--i: 1">
             <g class="bit">
               <g transform="translate(320 188) rotate(-7)">
@@ -255,7 +255,7 @@ import Base from "../layouts/Base.astro";
                   stroke-width="5"
                 />
                 <image
-                  href="/icons/kindled.svg"
+                  href="/icons/koneko.svg"
                   x="-25.0"
                   y="-25.0"
                   width="50"
@@ -357,9 +357,21 @@ import Base from "../layouts/Base.astro";
               choose how the story unfolds. Feelings decide what happens next.
               No coding required.
             </p>
-            <a class="button" href="https://papercut-tales.com"
-              >Play Papercut Tales</a
-            >
+            <div class="buttons">
+              <a
+                class="button"
+                href="https://papercut-tales.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Play Papercut Tales</a
+              >
+              <a
+                class="button secondary"
+                href="/papercut-tales"
+                aria-label="Read more about Papercut Tales"
+                >Read more</a
+              >
+            </div>
           </div>
         </li>
         <li class="app" id="kakitome">
@@ -370,13 +382,53 @@ import Base from "../layouts/Base.astro";
             <h3>Kakitome</h3>
             <p class="feeling">For when there's too much to remember</p>
             <p>
-              A family to-do list for an old iPad on the wall. Jot down what
+              A family to-do list for an old tablet on the wall. Jot down what
               needs doing today, what to buy, and what can wait. It keeps
               working without internet.
             </p>
-            <a class="button" href="https://kakitome.kibbleware.com/"
-              >Open Kakitome</a
-            >
+            <div class="buttons">
+              <a
+                class="button"
+                href="https://kakitome.kibbleware.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Kakitome</a
+              >
+              <a
+                class="button secondary"
+                href="/kakitome"
+                aria-label="Read more about Kakitome"
+                >Read more</a
+              >
+            </div>
+          </div>
+        </li>
+        <li class="app" id="kotsu">
+          <div class="mat" style="--mat: var(--lilac)">
+            <img src="/icons/kotsu.svg" alt="" />
+          </div>
+          <div>
+            <h3>Kotsu</h3>
+            <p class="feeling">For when you want to go the distance</p>
+            <p>
+              A run training app for the iPad and a walking pad. Pick a date,
+              and go from zero to a 5K by then. Kiki runs alongside you.
+            </p>
+            <div class="buttons">
+              <a
+                class="button"
+                href="https://kotsu.kibbleware.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Kotsu</a
+              >
+              <a
+                class="button secondary"
+                href="/kotsu"
+                aria-label="Read more about Kotsu"
+                >Read more</a
+              >
+            </div>
           </div>
         </li>
       </ul>
@@ -451,29 +503,16 @@ import Base from "../layouts/Base.astro";
             </p>
           </div>
         </li>
-        <li class="app" id="kotsu">
-          <div class="mat" style="--mat: var(--butter)">
-            <img src="/icons/kotsu.svg" alt="" />
-          </div>
-          <div>
-            <h3>Kotsu</h3>
-            <p class="feeling">For when you want to go the distance</p>
-            <p>
-              A run training app for the iPad and a walking pad. Pick a date,
-              and go from zero to a 5K by then. Kiki runs alongside you.
-            </p>
-          </div>
-        </li>
-        <li class="app" id="kindled">
+        <li class="app" id="koneko">
           <div class="mat" style="--mat: var(--peach)">
-            <img src="/icons/kindled.svg" alt="" />
+            <img src="/icons/koneko.svg" alt="" />
           </div>
           <div>
-            <h3>Kindled</h3>
-            <p class="feeling">For when the week is a jumble</p>
+            <h3>Koneko</h3>
+            <p class="feeling">For when you could use some company</p>
             <p>
-              A second life for my 2011 Kindle, as a family dashboard for the
-              days ahead.
+              A desktop companion who watches you work in Claude Code, and
+              reacts out loud. She nags, pouts, and tells you when it's done.
             </p>
           </div>
         </li>

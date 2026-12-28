@@ -1,0 +1,112 @@
+---
+import AppDetails from "../layouts/AppDetails.astro";
+
+const stack = [
+  ["Framework", "SvelteKit and Svelte 5, built as a static site"],
+  ["Language", "TypeScript"],
+  ["Styling", "Plain CSS"],
+  [
+    "Artwork",
+    "SVG, drawn in layers so moods and colours work on every character",
+  ],
+  ["Storage", "IndexedDB, on the device"],
+  ["Offline", "Service worker"],
+  ["Testing", "Vitest and Playwright"],
+  ["Hosting", "GitHub Pages"],
+] as const;
+
+const screenshots = [
+  {
+    src: "/images/papercut-tales/title.webp",
+    alt: "The title screen: three paper children popping out of an open book, above the name Papercut Tales and a My stories button",
+    caption: "The title screen. Try tapping the book, the name and the heads.",
+  },
+  {
+    src: "/images/papercut-tales/creator.webp",
+    alt: "The character creator, with Juno, her nine moods, and choices for her eyes",
+    caption: "Making a character, with all nine moods to preview.",
+  },
+  {
+    src: "/images/papercut-tales/scene.webp",
+    alt: "The scene builder: Juno and Mika by the school lockers, with buttons for what Juno does next",
+    caption: "Building a scene.",
+  },
+  {
+    src: "/images/papercut-tales/map.webp",
+    alt: "The story map: five scenes joined by feelings, with one path ending in What happens next?",
+    caption: "The story map.",
+  },
+  {
+    src: "/images/papercut-tales/choice.webp",
+    alt: "Playing a story: How does Juno feel? Nervous, excited or annoyed",
+    caption: "Playing a story. How does Juno feel?",
+  },
+];
+---
+
+<AppDetails
+  name="Papercut Tales"
+  feeling="For when there's a story in you"
+  description="Papercut Tales is a story maker for the iPad, where feelings decide what happens next. See what it can do, how it's made and where the idea came from."
+  icon="/icons/papercut-tales.svg"
+  colour="blue"
+  url="https://papercut-tales.com"
+  action="Play Papercut Tales"
+  stack={stack}
+  size={{ width: 1400, height: 880 }}
+  screenshots={screenshots}
+>
+  <p>
+    Papercut Tales is a story maker for the iPad, where you are the writer
+    <em>and</em> the director. Create the characters, set the scenes, and choose
+    what everyone says and does. Then press <strong>Play</strong>, and watch
+    your story come to life!
+  </p>
+  <p>
+    A scene can end by asking how a character feels, and each feeling can lead
+    somewhere new. If Juno is nervous on her first day, she hides in the
+    library. If she's excited, she joins a club.
+  </p>
+  <p>
+    No coding or accounts required, and nothing is sent online. Your stories
+    stay on your device.
+  </p>
+  <ul slot="features">
+    <li>
+      Make your own characters, from their hair and clothes to cat ears and
+      crowns. Each one comes with nine moods.
+    </li>
+    <li>
+      Build scenes with places, objects, speech bubbles, movements, weather,
+      music and sound effects.
+    </li>
+    <li>Let a feeling decide which scene comes next.</li>
+    <li>
+      See the whole story on a map, including the paths that still need an
+      ending.
+    </li>
+    <li>
+      Start with "First day", a short story to play, change and finish yourself.
+    </li>
+    <li>
+      Everything saves by itself, with undo, a bin and backups for when things
+      go wrong.
+    </li>
+  </ul>
+  <Fragment slot="idea">
+    <p>
+      The inspiration for this was the Rockett games from Purple Moon back in
+      the 90s, where you picked how Rockett felt and the story followed. I took
+      that idea and combined it with Magic Theatre, another 90s game I was
+      obsessed with. The paper cutout look of the characters gave the app its
+      name.
+    </p>
+    <p>
+      I made this for my daughter, who has a knack for making stories and
+      creating characters. I saw her playing with a character creator from
+      another game, and thought she would enjoy making stories with her own
+      characters. Feeling nostalgic for the games I loved as a kid, I wanted to
+      make something that would give her the same joy I had.
+    </p>
+  </Fragment>
+</AppDetails>
