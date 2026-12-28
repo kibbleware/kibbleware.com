@@ -52,7 +52,7 @@ pass, and allows only squash merges. If that job is renamed, update the ruleset.
 ## Structure
 
 - `src/pages/`: one file per page
-- `src/layouts/`: the shared head, header and footer
+- `src/layouts/`: the shared head, header and footer, and the layout of an app's details page
 - `src/styles/`: the stylesheet
 - `public/`: files served as they are, such as icons, images, logos and `CNAME`
 - `tests/`: checks on the built site

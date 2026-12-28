@@ -1,0 +1,102 @@
+---
+import Base from "./Base.astro";
+
+interface Screenshot {
+  readonly src: string;
+  readonly alt: string;
+  readonly caption: string;
+}
+
+interface Props {
+  readonly name: string;
+  readonly feeling: string;
+  readonly description: string;
+  readonly icon: string;
+  readonly colour: string;
+  readonly url: string;
+  readonly action: string;
+  readonly stack: readonly (readonly [part: string, choice: string])[];
+  /** Every screenshot of one app is this size, in pixels. */
+  readonly size: { readonly width: number; readonly height: number };
+  readonly screenshots: readonly Screenshot[];
+}
+
+const {
+  name,
+  feeling,
+  description,
+  icon,
+  colour,
+  url,
+  action,
+  stack,
+  size,
+  screenshots,
+} = Astro.props;
+---
+
+<Base
+  page="projects"
+  title={`${name}: a Kibbleware app`}
+  description={description}
+>
+  <main class="details wrap">
+    <div class="intro">
+      <div class="mat" style={`--mat: var(--${colour})`}>
+        <img src={icon} alt="" />
+      </div>
+      <div>
+        <h1>{name}</h1>
+        <p class="feeling">{feeling}</p>
+        <div class="buttons">
+          <a class="button" href={url} target="_blank" rel="noopener noreferrer"
+            >{action}</a
+          >
+          <a class="button secondary" href="/">All projects</a>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div>
+        <section>
+          <h2>What it is</h2>
+          <slot />
+        </section>
+        <section>
+          <h2>What it can do</h2>
+          <slot name="features" />
+        </section>
+        <section>
+          <h2>Where the idea came from</h2>
+          <slot name="idea" />
+        </section>
+      </div>
+      <aside class="made">
+        <h2>What it's made with</h2>
+        <table class="stack">
+          <tbody>
+            {stack.map(([part, choice]) => <tr>
+              <th scope="row">{part}</th>
+              <td>{choice}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </aside>
+    </div>
+    <section>
+      <h2>A look inside</h2>
+      <div class="shots">
+        {screenshots.map((shot) => <figure>
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width={size.width}
+            height={size.height}
+            loading="lazy"
+          />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>)}
+      </div>
+    </section>
+  </main>
+</Base>

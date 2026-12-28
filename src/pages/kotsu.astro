@@ -1,0 +1,110 @@
+---
+import AppDetails from "../layouts/AppDetails.astro";
+
+const stack = [
+  ["Framework", "SvelteKit and Svelte 5, built as a static site"],
+  ["Language", "TypeScript"],
+  ["Styling", "Plain CSS"],
+  ["Voices", "AI-generated with Azure AI Speech"],
+  ["Storage", "localStorage, on the device"],
+  ["Offline", "Service worker"],
+  ["Testing", "Vitest and Playwright"],
+  ["Hosting", "GitHub Pages"],
+] as const;
+
+const screenshots = [
+  {
+    src: "/images/kotsu/plan.webp",
+    alt: "The plan: 66 days to your 5K, with week 7, session 2 ready to start, and Kiki the cat cheering",
+    caption: "The plan, with the next session ready to go.",
+  },
+  {
+    src: "/images/kotsu/change.webp",
+    alt: "During a session, on a yellow screen: Change speed now, with 5.5 in very large numbers and a countdown",
+    caption:
+      "Time to change speed. The number is big enough to read on the move.",
+  },
+  {
+    src: "/images/kotsu/run.webp",
+    alt: "During a session, on a purple screen: Jog at 5.5, with the time left, and Kiki running along the bars",
+    caption: "Jogging, with Kiki running along the bottom.",
+  },
+  {
+    src: "/images/kotsu/calendar.webp",
+    alt: "The calendar for June, with finished sessions ticked and the coming ones planned",
+    caption: "The calendar shows what's done and what's coming up.",
+  },
+  {
+    src: "/images/kotsu/people.webp",
+    alt: "Who's running? Kei, L and Riri, each with Kiki's face in a different colour",
+    caption: "Who's running? Everyone gets their own plan and their own Kiki.",
+  },
+];
+---
+
+<AppDetails
+  name="Kotsu"
+  feeling="For when you want to go the distance"
+  description="Kotsu is a run training app for the iPad and a walking pad, from zero to a 5K. See what it can do, how it's made and where the idea came from."
+  icon="/icons/kotsu.svg"
+  colour="lilac"
+  url="https://kotsu.kibbleware.com/"
+  action="Open Kotsu"
+  stack={stack}
+  size={{ width: 1400, height: 973 }}
+  screenshots={screenshots}
+>
+  <p>
+    Kotsu is a run training app for the iPad and a walking pad. Pick the date of
+    your run, and it takes you from zero to a 5K in 16 weeks, with three
+    sessions a week.
+  </p>
+  <p>
+    It's made for cheap walking pads where you change the speed yourself. A
+    coach tells you when to change and what to set it to, and gives you time to
+    do it. The speed and the countdown fill the screen, so you can read them
+    while you're moving.
+  </p>
+  <p>
+    Kiki, Kibbleware's mascot, runs alongside you and cheers you on in Japanese.
+    There are no accounts, and your progress stays on your device.
+  </p>
+  <ul slot="features">
+    <li>
+      Follow a 16-week plan that starts with brisk walks and builds up to
+      jogging. If your run is sooner, it suggests a week to start from.
+    </li>
+    <li>
+      Hear every speed change from one of four coaches. You can set the speeds
+      to suit you.
+    </li>
+    <li>
+      Run with Kiki. Her footsteps keep a steady beat, a little quicker when you
+      jog.
+    </li>
+    <li>See finished and coming sessions on a calendar, and skip ahead.</li>
+    <li>
+      Share it with up to four people, each with their own plan and progress.
+    </li>
+    <li>It works without internet once it's installed.</li>
+  </ul>
+  <Fragment slot="idea">
+    <p>
+      I'm doing the Hello Kitty 5K Run in April 2027, and I am
+      <em>so not ready</em>.
+    </p>
+    <p>
+      Recently I bought a walking pad, because my line of work keeps me seated
+      all day. I was going to train using Couch to 5K, but I wasn't particularly
+      motivated by it. I also wanted an app that works with my walking pad,
+      where I have to change the speed by hand. I needed something that tells me
+      when to change the speed, what to set it to, and leaves me time to do it.
+    </p>
+    <p>
+      The name comes from the Japanese <span lang="ja">コツコツ</span> (kotsu
+      kotsu). It's the sound of footsteps, and it also means doing something
+      steadily, little by little. Funnily enough, that's how you get to a 5K,
+      too.
+    </p>
+  </Fragment>
+</AppDetails>
