@@ -66,6 +66,8 @@ pass, and allows only squash merges. If that job is renamed, update the ruleset.
 
 ## Project Records
 
+- [`docs/decisions/README.md`](docs/decisions/README.md): settled decisions
+- [`docs/devlog.md`](docs/devlog.md): questions asked along the way, with their answers
 - [`docs/onboarding-gaps.md`](docs/onboarding-gaps.md): where the project still differs from the rules
 
 **Compliance framework:** none
