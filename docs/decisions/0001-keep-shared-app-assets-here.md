@@ -1,7 +1,7 @@
 # 0001: Keep shared app assets in kibbleware.com
 
 **Date:** 2026-12-29
-**Status:** Accepted
+**Status:** Superseded by [0002](0002-shared-assets-move-to-the-kibbleware-repo.md), 2026-12-29
 **Decided by:** the owner, 2026-12-29
 
 ## Context
