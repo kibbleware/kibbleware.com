@@ -21,3 +21,6 @@ The decision below compares this with the other options: the design system only,
 The master was added in [kibbleware.com#13](https://github.com/kibbleware/kibbleware.com/pull/13), and the design system now describes the splash and points to it.
 
 - **Decided:** [0001, Keep shared app assets in kibbleware.com](decisions/0001-keep-shared-app-assets-here.md).
+
+**Changed the same day:** the masters moved to the private kibbleware repo. See
+[0002](decisions/0002-shared-assets-move-to-the-kibbleware-repo.md).

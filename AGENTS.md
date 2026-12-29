@@ -3,6 +3,9 @@
 The portfolio site for Kibbleware's small apps, at https://kibbleware.com. Visitors browse the apps and read
 about the person who makes them.
 
+The brand guide, shared assets and an index of every app are in the private `kibbleware/kibbleware` repo. When a page here
+changes what is said about an app, update its page there too.
+
 ## Rules Level: solo
 
 **Launched:** 2026-12-26
@@ -54,10 +57,10 @@ pass, and allows only squash merges. If that job is renamed, update the ruleset.
 - `src/pages/`: one file per page
 - `src/layouts/`: the shared head, header and footer, and the layout of an app's details page
 - `src/styles/`: the stylesheet
-- `public/`: files served as they are, such as icons, images, logos and `CNAME`. `kiki-splash.js` is the
-  master copy of the splash screen that the apps copy; this site doesn't play it
+- `public/`: files served as they are, such as icons, images, logos and `CNAME`. The logos, icons, images and
+  `kiki-splash.js` are copies: change the master in `assets/` in the private `kibbleware/kibbleware` repo first, then
+  copy it here. This site doesn't play the splash
 - `tests/`: checks on the built site
-- `images/`: original artwork that isn't published
 
 ## Conventions
 
