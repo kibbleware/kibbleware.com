@@ -54,7 +54,8 @@ pass, and allows only squash merges. If that job is renamed, update the ruleset.
 - `src/pages/`: one file per page
 - `src/layouts/`: the shared head, header and footer, and the layout of an app's details page
 - `src/styles/`: the stylesheet
-- `public/`: files served as they are, such as icons, images, logos and `CNAME`
+- `public/`: files served as they are, such as icons, images, logos and `CNAME`. `kiki-splash.js` is the
+  master copy of the splash screen that the apps copy; this site doesn't play it
 - `tests/`: checks on the built site
 - `images/`: original artwork that isn't published
 
